@@ -90,4 +90,116 @@ static int parse_factor(Parser *parser, double *result)
         return 1;
     }
 
-    if
+    if (parser->current_token.type == TOKEN_PLUS)
+    {
+        parser_advance(parser);
+        return parse_factor(parser, result);
+    }
+
+    return parse_primary(parser, result);
+}
+
+/*
+ * Parse multiplication and division.
+ */
+static int parse_term(Parser *parser, double *result)
+{
+    if (!parse_factor(parser, result))
+    {
+        return 0;
+    }
+
+    while (parser->current_token.type == TOKEN_MULTIPLY ||
+           parser->current_token.type == TOKEN_DIVIDE)
+    {
+        TokenType operation = parser->current_token.type;
+        double right;
+
+        parser_advance(parser);
+
+        if (!parse_factor(parser, &right))
+        {
+            return 0;
+        }
+
+        if (operation == TOKEN_MULTIPLY)
+        {
+            *result *= right;
+        }
+        else
+        {
+            if (right == 0.0)
+            {
+                parser->has_error = 1;
+                return 0;
+            }
+
+            *result /= right;
+        }
+    }
+
+    return 1;
+}
+
+/*
+ * Parse addition and subtraction.
+ */
+static int parse_expression(Parser *parser, double *result)
+{
+    if (!parse_term(parser, result))
+    {
+        return 0;
+    }
+
+    while (parser->current_token.type == TOKEN_PLUS ||
+           parser->current_token.type == TOKEN_MINUS)
+    {
+        TokenType operation = parser->current_token.type;
+        double right;
+
+        parser_advance(parser);
+
+        if (!parse_term(parser, &right))
+        {
+            return 0;
+        }
+
+        if (operation == TOKEN_PLUS)
+        {
+            *result += right;
+        }
+        else
+        {
+            *result -= right;
+        }
+    }
+
+    return 1;
+}
+
+/*
+ * Parse the complete expression.
+ */
+int parser_parse(Parser *parser, double *result)
+{
+    double value;
+
+    if (parser->has_error)
+    {
+        return 0;
+    }
+
+    if (!parse_expression(parser, &value))
+    {
+        return 0;
+    }
+
+    if (parser->current_token.type != TOKEN_END)
+    {
+        parser->has_error = 1;
+        return 0;
+    }
+
+    *result = value;
+    return 1;
+}
