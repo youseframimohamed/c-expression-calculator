@@ -77,25 +77,6 @@ make test
 All 18 automated tests passed successfully.
 
 ```text
-Number test passed!
-Operators test passed!
-Parentheses test passed!
-Invalid character test passed!
-Addition and subtraction test passed!
-Operator precedence test passed!
-Parser parentheses test passed!
-Nested parentheses test passed!
-Unary minus test passed!
-Unary plus test passed!
-Repeated unary operators test passed!
-Division by zero test passed!
-Missing parenthesis test passed!
-Unexpected closing parenthesis test passed!
-Empty input test passed!
-Incomplete expression test passed!
-Invalid character in expression test passed!
-Unexpected number test passed!
-
 All 18 tests passed successfully!
 ```
 
@@ -123,13 +104,11 @@ Input:
 10 / 0
 ```
 
-Expected behaviour:
+Output:
 
 ```text
 Error: Division by zero is not allowed.
 ```
-
-The calculator detects division by zero and reports an error instead of performing an invalid calculation.
 
 ## Clean
 
