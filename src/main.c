@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
 #include "parser.h"
@@ -22,6 +21,40 @@ static void display_welcome(void)
 }
 
 /*
+ * Display a meaningful parser error message.
+ */
+static void display_error(ParserError error)
+{
+    switch (error)
+    {
+        case PARSER_ERROR_INVALID_TOKEN:
+            printf("Error: Invalid character in expression.\n");
+            break;
+
+        case PARSER_ERROR_UNEXPECTED_TOKEN:
+            printf("Error: Unexpected token in expression.\n");
+            break;
+
+        case PARSER_ERROR_MISSING_OPERAND:
+            printf("Error: Missing operand in expression.\n");
+            break;
+
+        case PARSER_ERROR_MISSING_CLOSING_PARENTHESIS:
+            printf("Error: Missing closing parenthesis.\n");
+            break;
+
+        case PARSER_ERROR_DIVISION_BY_ZERO:
+            printf("Error: Division by zero is not allowed.\n");
+            break;
+
+        case PARSER_ERROR_NONE:
+        default:
+            printf("Error: Invalid mathematical expression.\n");
+            break;
+    }
+}
+
+/*
  * Read and evaluate a mathematical expression.
  */
 static void calculate_expression(const char *input)
@@ -37,7 +70,8 @@ static void calculate_expression(const char *input)
     }
     else
     {
-        printf("Error: Invalid mathematical expression.\n\n");
+        display_error(parser.error);
+        printf("\n");
     }
 }
 
