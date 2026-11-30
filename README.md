@@ -38,11 +38,23 @@ c-expression-calculator/
 
 ## How It Works
 
-The calculator processes mathematical expressions through two main stages:
+The calculator processes mathematical expressions through three main stages:
 
 1. **Tokenisation:** Reads the input and converts it into tokens such as numbers, operators, and parentheses.
-2. **Parsing and Evaluation:** Uses recursive descent parsing to validate the expression, apply operator precedence, and calculate the result.
+2. **Parsing:** Uses recursive descent parsing to validate the expression and apply operator precedence.
+3. **Evaluation:** Calculates the final result or reports an error if the expression is invalid.
 
+### Design Diagram
+
+```mermaid
+flowchart LR
+    A[User Input] --> B[Tokenizer]
+    B --> C[Parser and Evaluator]
+    C --> D[Result]
+
+    B -.-> E[Error]
+    C -.-> E
+```
 ## Requirements
 
 - GCC compiler.

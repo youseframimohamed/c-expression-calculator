@@ -84,6 +84,34 @@ void test_addition_subtraction(void)
     printf("Addition and subtraction test passed!\n");
 }
 
+/* REQ-03 */
+void test_multiplication(void)
+{
+    Parser parser;
+    double result;
+
+    parser_init(&parser, "6 * 4");
+
+    assert(parser_parse(&parser, &result));
+    assert(result == 24);
+
+    printf("Multiplication test passed!\n");
+}
+
+/* REQ-04 */
+void test_division(void)
+{
+    Parser parser;
+    double result;
+
+    parser_init(&parser, "20 / 4");
+
+    assert(parser_parse(&parser, &result));
+    assert(result == 5);
+
+    printf("Division test passed!\n");
+}
+
 /* REQ-07 */
 void test_operator_precedence(void)
 {
@@ -96,6 +124,20 @@ void test_operator_precedence(void)
     assert(result == 20);
 
     printf("Operator precedence test passed!\n");
+}
+
+/* REQ-08 */
+void test_left_to_right_evaluation(void)
+{
+    Parser parser;
+    double result;
+
+    parser_init(&parser, "10 - 5 - 2");
+
+    assert(parser_parse(&parser, &result));
+    assert(result == 3);
+
+    printf("Left-to-right evaluation test passed!\n");
 }
 
 /* REQ-06, REQ-09 */
@@ -278,7 +320,10 @@ int main(void)
     test_invalid_character();
 
     test_addition_subtraction();
+    test_multiplication();
+    test_division();
     test_operator_precedence();
+    test_left_to_right_evaluation();
     test_parser_parentheses();
     test_nested_parentheses();
     test_unary_minus();
@@ -293,7 +338,7 @@ int main(void)
     test_invalid_character_in_expression();
     test_unexpected_number();
 
-    printf("\nAll 18 tests passed successfully!\n");
+    printf("\nAll 21 tests passed successfully!\n");
 
     return 0;
 }

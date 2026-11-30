@@ -4,7 +4,10 @@
 
 The C Expression Calculator is a command-line application developed in C. Its purpose is to evaluate mathematical expressions entered by the user whilst respecting standard mathematical conventions.
 
-The application will use a structured approach to processing expressions, separating tokenisation, parsing and evaluation into distinct stages.
+The application uses a modular approach to processing expressions, consisting of two main stages:
+
+1. **Tokenisation:** Converts the input expression into tokens.
+2. **Parsing and Evaluation:** Uses recursive descent parsing to validate the expression, apply operator precedence and calculate the final result.
 
 ## 2. Supported Operations
 
@@ -64,7 +67,7 @@ The following error conditions must be detected:
 - **REQ-13:** Unmatched opening or closing parentheses.
 - **REQ-14:** Invalid or incomplete mathematical expressions.
 - **REQ-15:** Empty input.
-- **REQ-16:** Where an error occurs, the application must display a meaningful error message.
+- **REQ-16:** The application must provide specific error messages identifying the type of error encountered.
 
 ## 6. Input and Output
 
@@ -73,7 +76,7 @@ The application shall:
 - **REQ-17:** Accept a mathematical expression from the user.
 - **REQ-18:** Process and evaluate the expression.
 - **REQ-19:** Display the calculated result.
-- **REQ-20:** Report errors clearly when an expression cannot be evaluated.
+- **REQ-20:** The application must report an unsuccessful evaluation without displaying an invalid numerical result.
 
 ## 7. Technical Requirements
 
