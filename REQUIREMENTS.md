@@ -1,128 +1,106 @@
-Project Requirements
+# Project Requirements
 
-1. Project Overview
+## 1. Project Overview
 
 The C Expression Calculator is a command-line application developed in C. Its purpose is to evaluate mathematical expressions entered by the user whilst respecting standard mathematical conventions.
 
 The application will use a structured approach to processing expressions, separating tokenisation, parsing and evaluation into distinct stages.
 
-2. Supported Operations
+## 2. Supported Operations
 
 The calculator shall support the following arithmetic operations:
 
-Addition (+)
+- **REQ-01:** The calculator shall support addition (+).
+- **REQ-02:** The calculator shall support subtraction (-).
+- **REQ-03:** The calculator shall support multiplication (*).
+- **REQ-04:** The calculator shall support division (/).
+- **REQ-05:** The calculator shall support positive and negative numerical values.
 
-Subtraction (-)
-
-Multiplication (*)
-
-Division (/)
-
-The application shall also support positive and negative numerical values.
-
-3. Operator Precedence
+## 3. Operator Precedence
 
 The calculator must follow the standard order of mathematical operations:
 
-Parentheses must be evaluated first.
-
-Multiplication and division must take precedence over addition and subtraction.
-
-Operators with equal precedence must be evaluated from left to right.
+- **REQ-06:** Parentheses must be evaluated first.
+- **REQ-07:** Multiplication and division must take precedence over addition and subtraction.
+- **REQ-08:** Operators with equal precedence must be evaluated from left to right.
 
 For example:
 
 Expression:
-
+```text
 3 + 4 * 2
+```
 
 Expected result:
-
+```text
 11
+```
 
-4. Parentheses
+## 4. Parentheses
 
-The application must recognise and correctly evaluate expressions enclosed in parentheses.
-
-Nested parentheses must also be supported.
+- **REQ-09:** The application must recognise and correctly evaluate expressions enclosed in parentheses.
+- **REQ-10:** Nested parentheses must also be supported.
 
 For example:
 
 Expression:
-
+```text
 (3 + 4) * 2
+```
 
 Expected result:
-
+```text
 14
+```
 
-5. Input Validation and Error Handling
+## 5. Input Validation and Error Handling
 
 The application must validate user input and handle errors gracefully without terminating unexpectedly.
 
 The following error conditions must be detected:
 
-Division by zero.
+- **REQ-11:** Division by zero.
+- **REQ-12:** Invalid characters or unrecognised tokens.
+- **REQ-13:** Unmatched opening or closing parentheses.
+- **REQ-14:** Invalid or incomplete mathematical expressions.
+- **REQ-15:** Empty input.
+- **REQ-16:** Where an error occurs, the application must display a meaningful error message.
 
-Invalid characters or unrecognised tokens.
-
-Unmatched opening or closing parentheses.
-
-Invalid or incomplete mathematical expressions.
-
-Empty input.
-
-Where an error occurs, the application must display a meaningful error message.
-
-6. Input and Output
+## 6. Input and Output
 
 The application shall:
 
-Accept a mathematical expression from the user.
+- **REQ-17:** Accept a mathematical expression from the user.
+- **REQ-18:** Process and evaluate the expression.
+- **REQ-19:** Display the calculated result.
+- **REQ-20:** Report errors clearly when an expression cannot be evaluated.
 
-Process and evaluate the expression.
-
-Display the calculated result.
-
-Report errors clearly when an expression cannot be evaluated.
-
-7. Technical Requirements
+## 7. Technical Requirements
 
 The project shall meet the following technical requirements:
 
-Programming language: C.
+- **TECH-01:** Programming language: C.
+- **TECH-02:** Compiler: GCC.
+- **TECH-03:** Application type: Command-line interface (CLI).
+- **TECH-04:** Modular code structure with separate source and header files.
+- **TECH-05:** A dedicated testing suite.
+- **TECH-06:** A Makefile to automate compilation and testing.
 
-Compiler: GCC.
-
-Application type: Command-line interface (CLI).
-
-Modular code structure with separate source and header files.
-
-A dedicated testing suite.
-
-A Makefile to automate compilation and testing.
-
-8. Project Objectives
+## 8. Project Objectives
 
 The primary objective is to develop a reliable and well-structured expression calculator whilst demonstrating an understanding of fundamental programming and software engineering concepts.
 
 The project aims to demonstrate:
 
-Tokenisation and lexical analysis.
+- Tokenisation and lexical analysis.
+- Recursive descent parsing.
+- Mathematical operator precedence.
+- Expression evaluation.
+- Input validation and error handling.
+- Modular software design.
+- Unit testing and build automation.
 
-Recursive descent parsing.
-
-Mathematical operator precedence.
-
-Expression evaluation.
-
-Input validation and error handling.
-
-Modular software design.
-
-Unit testing and build automation.
-
-9. Scope and Limitations
+## 9. Scope and Limitations
 
 The initial version will focus on basic arithmetic operations and parentheses.
 
