@@ -111,6 +111,20 @@ void test_parser_parentheses(void)
     printf("Parser parentheses test passed!\n");
 }
 
+/* Test nested parentheses */
+void test_nested_parentheses(void)
+{
+    Parser parser;
+    double result;
+
+    parser_init(&parser, "((10 + 5) * (4 - 2))");
+
+    assert(parser_parse(&parser, &result));
+    assert(result == 30);
+
+    printf("Nested parentheses test passed!\n");
+}
+
 /* Test unary minus */
 void test_unary_minus(void)
 {
@@ -123,6 +137,34 @@ void test_unary_minus(void)
     assert(result == -2);
 
     printf("Unary minus test passed!\n");
+}
+
+/* Test unary plus */
+void test_unary_plus(void)
+{
+    Parser parser;
+    double result;
+
+    parser_init(&parser, "+5 + 3");
+
+    assert(parser_parse(&parser, &result));
+    assert(result == 8);
+
+    printf("Unary plus test passed!\n");
+}
+
+/* Test repeated unary operators */
+void test_repeated_unary_operators(void)
+{
+    Parser parser;
+    double result;
+
+    parser_init(&parser, "---5");
+
+    assert(parser_parse(&parser, &result));
+    assert(result == -5);
+
+    printf("Repeated unary operators test passed!\n");
 }
 
 /* Test division by zero */
@@ -151,24 +193,87 @@ void test_missing_parenthesis(void)
     printf("Missing parenthesis test passed!\n");
 }
 
+/* Test unexpected closing parenthesis */
+void test_unexpected_closing_parenthesis(void)
+{
+    Parser parser;
+    double result;
+
+    parser_init(&parser, "5 + 3)");
+
+    assert(!parser_parse(&parser, &result));
+
+    printf("Unexpected closing parenthesis test passed!\n");
+}
+
+/* Test empty input */
+void test_empty_input(void)
+{
+    Parser parser;
+    double result;
+
+    parser_init(&parser, "");
+
+    assert(!parser_parse(&parser, &result));
+
+    printf("Empty input test passed!\n");
+}
+
+/* Test incomplete expression */
+void test_incomplete_expression(void)
+{
+    Parser parser;
+    double result;
+
+    parser_init(&parser, "5 +");
+
+    assert(!parser_parse(&parser, &result));
+
+    printf("Incomplete expression test passed!\n");
+}
+
+/* Test invalid character inside expression */
+void test_invalid_character_in_expression(void)
+{
+    Parser parser;
+    double result;
+
+    parser_init(&parser, "5 + @");
+
+    assert(!parser_parse(&parser, &result));
+
+    printf("Invalid character in expression test passed!\n");
+}
+
 
 /* ================= MAIN TEST FUNCTION ================= */
 
 int main(void)
 {
+    /* Tokenizer tests */
     test_numbers();
     test_operators();
     test_parentheses();
     test_invalid_character();
 
+    /* Parser tests */
     test_addition_subtraction();
     test_operator_precedence();
     test_parser_parentheses();
+    test_nested_parentheses();
     test_unary_minus();
+    test_unary_plus();
+    test_repeated_unary_operators();
     test_division_by_zero();
     test_missing_parenthesis();
+    test_unexpected_closing_parenthesis();
+    test_empty_input();
+    test_incomplete_expression();
+    test_invalid_character_in_expression();
 
-    printf("\nAll tests passed successfully!\n");
+    printf("\nAll 17 tests passed successfully!\n");
 
+    return 0;
+}
     return 0;
 }
