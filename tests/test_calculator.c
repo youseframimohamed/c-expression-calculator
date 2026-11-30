@@ -6,6 +6,7 @@
 
 /* ================= TOKENIZER TESTS ================= */
 
+/* Tokenizer: Number recognition */
 void test_numbers(void)
 {
     Tokenizer tokenizer;
@@ -23,6 +24,7 @@ void test_numbers(void)
     printf("Number test passed!\n");
 }
 
+/* REQ-01, REQ-02, REQ-03, REQ-04 */
 void test_operators(void)
 {
     Tokenizer tokenizer;
@@ -37,6 +39,7 @@ void test_operators(void)
     printf("Operators test passed!\n");
 }
 
+/* REQ-09 */
 void test_parentheses(void)
 {
     Tokenizer tokenizer;
@@ -52,6 +55,7 @@ void test_parentheses(void)
     printf("Parentheses test passed!\n");
 }
 
+/* REQ-12 */
 void test_invalid_character(void)
 {
     Tokenizer tokenizer;
@@ -66,6 +70,7 @@ void test_invalid_character(void)
 
 /* ================= PARSER TESTS ================= */
 
+/* REQ-01, REQ-02 */
 void test_addition_subtraction(void)
 {
     Parser parser;
@@ -79,6 +84,7 @@ void test_addition_subtraction(void)
     printf("Addition and subtraction test passed!\n");
 }
 
+/* REQ-07 */
 void test_operator_precedence(void)
 {
     Parser parser;
@@ -92,6 +98,7 @@ void test_operator_precedence(void)
     printf("Operator precedence test passed!\n");
 }
 
+/* REQ-06, REQ-09 */
 void test_parser_parentheses(void)
 {
     Parser parser;
@@ -105,6 +112,7 @@ void test_parser_parentheses(void)
     printf("Parser parentheses test passed!\n");
 }
 
+/* REQ-10 */
 void test_nested_parentheses(void)
 {
     Parser parser;
@@ -118,6 +126,7 @@ void test_nested_parentheses(void)
     printf("Nested parentheses test passed!\n");
 }
 
+/* REQ-05 */
 void test_unary_minus(void)
 {
     Parser parser;
@@ -131,6 +140,7 @@ void test_unary_minus(void)
     printf("Unary minus test passed!\n");
 }
 
+/* REQ-05 */
 void test_unary_plus(void)
 {
     Parser parser;
@@ -144,6 +154,7 @@ void test_unary_plus(void)
     printf("Unary plus test passed!\n");
 }
 
+/* REQ-05 */
 void test_repeated_unary_operators(void)
 {
     Parser parser;
@@ -159,6 +170,7 @@ void test_repeated_unary_operators(void)
 
 /* ================= ERROR TESTS ================= */
 
+/* REQ-11 */
 void test_division_by_zero(void)
 {
     Parser parser;
@@ -172,6 +184,7 @@ void test_division_by_zero(void)
     printf("Division by zero test passed!\n");
 }
 
+/* REQ-13 */
 void test_missing_parenthesis(void)
 {
     Parser parser;
@@ -185,6 +198,7 @@ void test_missing_parenthesis(void)
     printf("Missing parenthesis test passed!\n");
 }
 
+/* REQ-13 */
 void test_unexpected_closing_parenthesis(void)
 {
     Parser parser;
@@ -198,6 +212,7 @@ void test_unexpected_closing_parenthesis(void)
     printf("Unexpected closing parenthesis test passed!\n");
 }
 
+/* REQ-15 */
 void test_empty_input(void)
 {
     Parser parser;
@@ -211,6 +226,7 @@ void test_empty_input(void)
     printf("Empty input test passed!\n");
 }
 
+/* REQ-14 */
 void test_incomplete_expression(void)
 {
     Parser parser;
@@ -224,6 +240,7 @@ void test_incomplete_expression(void)
     printf("Incomplete expression test passed!\n");
 }
 
+/* REQ-12 */
 void test_invalid_character_in_expression(void)
 {
     Parser parser;
@@ -237,6 +254,7 @@ void test_invalid_character_in_expression(void)
     printf("Invalid character in expression test passed!\n");
 }
 
+/* REQ-14 */
 void test_unexpected_number(void)
 {
     Parser parser;
