@@ -1,6 +1,19 @@
 #include "parser.h"
 
 /*
+ * Set the parser error.
+ * Preserve the first error encountered.
+ */
+static void parser_set_error(Parser *parser, ParserError error)
+{
+    if (parser->error == PARSER_ERROR_NONE)
+    {
+        parser->error = error;
+        parser->has_error = 1;
+    }
+}
+
+/*
  * Move to the next token.
  */
 static void parser_advance(Parser *parser)
@@ -9,7 +22,7 @@ static void parser_advance(Parser *parser)
 
     if (parser->current_token.type == TOKEN_INVALID)
     {
-        parser->has_error = 1;
+        parser_set_error(parser, PARSER_ERROR_INVALID_TOKEN);
     }
 }
 
@@ -19,6 +32,7 @@ static void parser_advance(Parser *parser)
 void parser_init(Parser *parser, const char *input)
 {
     parser->has_error = 0;
+    parser->error = PARSER_ERROR_NONE;
 
     tokenizer_init(&parser->tokenizer, input);
 
@@ -59,7 +73,21 @@ static int parse_primary(Parser *parser, double *result)
 
         if (parser->current_token.type != TOKEN_RIGHT_PAREN)
         {
-            parser->has_error = 1;
+            if (parser->current_token.type == TOKEN_END)
+            {
+                parser_set_error(
+                    parser,
+                    PARSER_ERROR_MISSING_CLOSING_PARENTHESIS
+                );
+            }
+            else
+            {
+                parser_set_error(
+                    parser,
+                    PARSER_ERROR_UNEXPECTED_TOKEN
+                );
+            }
+
             return 0;
         }
 
@@ -68,7 +96,7 @@ static int parse_primary(Parser *parser, double *result)
         return !parser->has_error;
     }
 
-    parser->has_error = 1;
+    parser_set_error(parser, PARSER_ERROR_MISSING_OPERAND);
     return 0;
 }
 
@@ -117,6 +145,11 @@ static int parse_term(Parser *parser, double *result)
 
         parser_advance(parser);
 
+        if (parser->has_error)
+        {
+            return 0;
+        }
+
         if (!parse_factor(parser, &right))
         {
             return 0;
@@ -130,7 +163,11 @@ static int parse_term(Parser *parser, double *result)
         {
             if (right == 0.0)
             {
-                parser->has_error = 1;
+                parser_set_error(
+                    parser,
+                    PARSER_ERROR_DIVISION_BY_ZERO
+                );
+
                 return 0;
             }
 
@@ -158,6 +195,11 @@ static int parse_expression(Parser *parser, double *result)
         double right;
 
         parser_advance(parser);
+
+        if (parser->has_error)
+        {
+            return 0;
+        }
 
         if (!parse_term(parser, &right))
         {
@@ -196,10 +238,15 @@ int parser_parse(Parser *parser, double *result)
 
     if (parser->current_token.type != TOKEN_END)
     {
-        parser->has_error = 1;
+        parser_set_error(
+            parser,
+            PARSER_ERROR_UNEXPECTED_TOKEN
+        );
+
         return 0;
     }
 
     *result = value;
+
     return 1;
 }
