@@ -1,6 +1,9 @@
 #include <assert.h>
 #include <stdio.h>
 #include "../src/tokenizer.h"
+#include "../src/parser.h"
+
+/* ================= TOKENIZER TESTS ================= */
 
 /* Test number recognition */
 void test_numbers(void)
@@ -63,7 +66,94 @@ void test_invalid_character(void)
     printf("Invalid character test passed!\n");
 }
 
-/* Main test function */
+
+/* ================= PARSER TESTS ================= */
+
+/* Test basic addition and subtraction */
+void test_addition_subtraction(void)
+{
+    Parser parser;
+    double result;
+
+    parser_init(&parser, "10 + 5 - 3");
+
+    assert(parser_parse(&parser, &result));
+    assert(result == 12);
+
+    printf("Addition and subtraction test passed!\n");
+}
+
+/* Test operator precedence */
+void test_operator_precedence(void)
+{
+    Parser parser;
+    double result;
+
+    parser_init(&parser, "10 + 5 * 2");
+
+    assert(parser_parse(&parser, &result));
+    assert(result == 20);
+
+    printf("Operator precedence test passed!\n");
+}
+
+/* Test parentheses */
+void test_parser_parentheses(void)
+{
+    Parser parser;
+    double result;
+
+    parser_init(&parser, "(10 + 5) * 2");
+
+    assert(parser_parse(&parser, &result));
+    assert(result == 30);
+
+    printf("Parser parentheses test passed!\n");
+}
+
+/* Test unary minus */
+void test_unary_minus(void)
+{
+    Parser parser;
+    double result;
+
+    parser_init(&parser, "-5 + 3");
+
+    assert(parser_parse(&parser, &result));
+    assert(result == -2);
+
+    printf("Unary minus test passed!\n");
+}
+
+/* Test division by zero */
+void test_division_by_zero(void)
+{
+    Parser parser;
+    double result;
+
+    parser_init(&parser, "10 / 0");
+
+    assert(!parser_parse(&parser, &result));
+
+    printf("Division by zero test passed!\n");
+}
+
+/* Test missing closing parenthesis */
+void test_missing_parenthesis(void)
+{
+    Parser parser;
+    double result;
+
+    parser_init(&parser, "(5 + 3");
+
+    assert(!parser_parse(&parser, &result));
+
+    printf("Missing parenthesis test passed!\n");
+}
+
+
+/* ================= MAIN TEST FUNCTION ================= */
+
 int main(void)
 {
     test_numbers();
@@ -71,7 +161,14 @@ int main(void)
     test_parentheses();
     test_invalid_character();
 
-    printf("\nAll tokenizer tests passed!\n");
+    test_addition_subtraction();
+    test_operator_precedence();
+    test_parser_parentheses();
+    test_unary_minus();
+    test_division_by_zero();
+    test_missing_parenthesis();
+
+    printf("\nAll tests passed successfully!\n");
 
     return 0;
 }
