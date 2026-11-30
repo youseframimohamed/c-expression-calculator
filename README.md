@@ -1,4 +1,4 @@
-# C Expression Calculator
+## C Expression Calculator
 
 A command-line mathematical expression calculator written in C. The project uses tokenisation and recursive descent parsing to process and evaluate mathematical expressions while respecting operator precedence and parentheses.
 
@@ -61,3 +61,42 @@ After building the project, run:
 
 ```bash
 ./calculator
+```
+
+## Run Tests
+
+To compile and execute the automated tests, run:
+
+```bash
+make test
+```
+
+## Clean
+
+To remove generated executable files, run:
+
+```bash
+make clean
+```
+
+## Example
+
+Input:
+
+```text
+3 + 4 * (2 - 1)
+```
+
+Expected result:
+
+```text
+7
+```
+
+## Project Status
+
+The project is currently under development.
+
+## Author
+
+Yousef Rami
