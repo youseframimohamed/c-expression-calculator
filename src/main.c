@@ -81,6 +81,8 @@ static void calculate_expression(const char *input)
 int main(void)
 {
     char input[MAX_INPUT_LENGTH];
+    size_t length;
+    int character;
 
     display_welcome();
 
@@ -94,7 +96,25 @@ int main(void)
             break;
         }
 
-        input[strcspn(input, "\n")] = '\0';
+        length = strcspn(input, "\n");
+
+        if (input[length] != '\n')
+        {
+            character = getchar();
+
+            if (character != '\n' && character != EOF)
+            {
+                while (character != '\n' && character != EOF)
+                {
+                    character = getchar();
+                }
+
+                printf("Error: Input is too long.\n\n");
+                continue;
+            }
+        }
+
+        input[length] = '\0';
 
         if (strcmp(input, "exit") == 0)
         {
