@@ -52,6 +52,7 @@ flowchart LR
     B --> C[Parser and Evaluator]
     C --> D[Result]
 
+
     B -.-> E[Error]
     C -.-> E
 ```
